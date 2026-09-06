@@ -1,0 +1,4 @@
+# Keep generated evidence and frozen benchmark data out of this repository's index.
+bench/
+.bench/
+artifacts/

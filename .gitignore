@@ -10,3 +10,24 @@
 !/skills/issue-conductor/
 /skills/issue-conductor/*
 !/skills/issue-conductor/SKILL.md
+
+# Package manifest, development tooling, and reviewed extension source/tests.
+!/package.json
+!/bun.lock
+!/mise.toml
+!/biome.json
+!/tsconfig.json
+!/.bm25ignore
+!/extensions/
+!/extensions/bm25-code-search/
+!/extensions/bm25-code-search/README.md
+!/extensions/bm25-code-search/bin/
+!/extensions/bm25-code-search/bin/bm25-code-search.mjs
+!/extensions/bm25-code-search/src/
+!/extensions/bm25-code-search/src/*.ts
+!/extensions/bm25-code-search/src/db/
+!/extensions/bm25-code-search/src/db/*.ts
+!/extensions/bm25-code-search/src/search/
+!/extensions/bm25-code-search/src/search/*.ts
+!/extensions/bm25-code-search/test/
+!/extensions/bm25-code-search/test/*.test.ts

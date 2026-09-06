@@ -1,6 +1,6 @@
 # pi-dotfiles
 
-[pi](https://pi.dev/)・[Herdr](https://herdr.dev/ja/docs/)・Hunkで、Issue単位の開発を軽く回すための個人用Skillと設定サンプルです。
+[pi](https://pi.dev/)・[Herdr](https://herdr.dev/ja/docs/)・Hunkで、Issue単位の開発を軽く回すための個人用Skill・BM25コード検索拡張・設定サンプルです。
 
 pi本体や認証情報を配布するものではありません。まずは既存CLIとAgentの組み合わせで運用し、必要になった機能だけ追加します。
 
@@ -28,10 +28,12 @@ pi本体や認証情報を配布するものではありません。まずは既
 
 ```text
 skills/issue-conductor/SKILL.md  # 委譲・結果確認・Hunkレビュー連携
+extensions/bm25-code-search/    # search_codeツール・CLI・単体テスト
 pi/AGENTS.example.md            # 任意で採用する共通指示のサンプル
+package.json                   # pi packageのリソースと依存定義
 ```
 
-Herdr・Hunkが配布するSkillは同梱していません。BM25検索拡張やブラウザ、自動セットアップスクリプトも初版の範囲外です。
+Herdr・Hunkが配布するSkillは同梱していません。ブラウザや自動セットアップスクリプトも範囲外です。
 
 ## 前提
 
@@ -50,7 +52,25 @@ Skillの一般的な配置先は以下です。異なる場所にある場合は
 
 ## 導入
 
-まずRepoの内容を読んでから導入してください。SkillはAgentの操作を指示します。
+まずRepoの内容を読んでから導入してください。SkillはAgentの操作を指示し、拡張はユーザーと同じシステム権限で動きます。
+
+### A. BM25＋Skillをpi packageとして導入
+
+Node.js 24以上とpiが必要です。通常のGitパッケージ導入ではpiがnpmで実行時依存を導入するため、利用だけならBunは不要です。
+
+```bash
+pi install git:github.com/YuSa0-6/pi-dotfiles
+```
+
+piで`/reload`すると、`search_code`と`issue-conductor`が利用可能になります。Skillは`/skill:issue-conductor`で呼び出せます。
+
+**既存のBM25拡張や同名Skillとの二重導入を避けてください。** すでに手動配置している場合は、`pi config`等でどちらを使うか整理してから導入します。既存ファイルを無断で削除する必要はありません。以下の手動導入とは、いずれか一方を選んでください。
+
+BM25は対象RepoにDBとローカル計測ログを作成します。導入前に[検索対象の除外・生成ファイルの扱い・再構築方法](extensions/bm25-code-search/README.md)を確認してください。インデックスは自動更新されません。
+
+### B. Skillだけを手動導入
+
+BM25を有効にせず、Skillだけを利用する方法です。
 
 ```bash
 gh repo clone YuSa0-6/pi-dotfiles
@@ -122,6 +142,6 @@ Herdrで対象Worktreeとセッションを確認し、進行中の依頼は再�
 - Issue固有のstate、非公開コード、レビュー内容
 - 個人用の絶対パス、実行中のPane IDやセッションID
 
-`.gitignore`は初版の公開対象だけを許可する方式です。新しいファイルを追加するときは内容を確認し、許可リストも更新してください。`.gitignore`だけで秘密情報漏洩を防げるわけではありません。
+`.gitignore`はレビューした公開対象だけを許可する方式です。新しいファイルを追加するときは内容を確認し、許可リストも更新してください。`.gitignore`だけで秘密情報漏洩を防げるわけではありません。
 
 第三者のSkillやコードを追加する場合は、元のライセンスと再配布条件を確認してください。

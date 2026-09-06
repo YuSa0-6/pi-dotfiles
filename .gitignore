@@ -1,0 +1,12 @@
+# Public-file allowlist. Review content before adding new exceptions.
+*
+!/.gitignore
+!/README.md
+!/pi/
+/pi/*
+!/pi/AGENTS.example.md
+!/skills/
+/skills/*
+!/skills/issue-conductor/
+/skills/issue-conductor/*
+!/skills/issue-conductor/SKILL.md

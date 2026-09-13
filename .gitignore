@@ -5,6 +5,7 @@
 !/pi/
 /pi/*
 !/pi/AGENTS.example.md
+!/pi/pi-lens.config.example.json
 !/skills/
 /skills/*
 !/skills/issue-conductor/
@@ -19,6 +20,10 @@
 !/tsconfig.json
 !/.bm25ignore
 !/extensions/
+!/extensions/session-control/
+!/extensions/session-control/control.ts
+!/extensions/session-control/LICENSE
+!/extensions/session-control/README.md
 !/extensions/bm25-code-search/
 !/extensions/bm25-code-search/README.md
 !/extensions/bm25-code-search/bin/

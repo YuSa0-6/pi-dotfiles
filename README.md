@@ -110,6 +110,32 @@ Herdrで対象Worktreeとセッションを確認し、進行中の依頼は再�
 
 `pi/AGENTS.example.md`は任意のサンプルです。採用する規則だけを既存の`~/.pi/agent/AGENTS.md`へ手動で統合してください。既存ファイルを丸ごと置換する必要はありません。
 
+## 任意の追加ツール
+
+### Session Control
+
+[extensions/session-control/README.md](extensions/session-control/README.md)に、mitsuhiko/agent-stuffの`control.ts`原本・ライセンス・Herdrでの通信検証結果を収録しています。packageとしての自動ロード対象には含めていません。
+
+Herdrに起動・状態管理、control.tsにセッション間通信、Hunkに差分レビューを任せる構成を試すための任意導入です。既存のconductor Skillの手順は変更していません。
+
+### pi-lens
+
+LSP・コード構造検索・編集後の診断を追加する場合:
+
+```bash
+pi install npm:pi-lens@4.1.6
+```
+
+`pi/pi-lens.config.example.json`は自動整形・自動修正をOFFにするサンプルです。必要な項目だけを`~/.pi-lens/config.json`へ統合してください。既存設定を丸ごと置き換えないでください。
+
+プロジェクト側の設定で再有効化できるため、実行時に確実に自動変更を止めたい場合:
+
+```bash
+pi --no-autoformat --no-autofix
+```
+
+診断やread-before-editガードは引き続き利用できます。外部ツールの導入が必要な場合があり、一部は自動インストールされます。上の自動変更OFFは、外部ツール導入やエージェント自身の編集を禁止するものではありません。
+
 ## Hunkレビュー
 
 コメント記入後に、conductorへ依頼します。

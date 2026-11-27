@@ -42,7 +42,7 @@ description: 仕様が固まった実装タスクを、Rexの別ペインで動�
 
 | 役割                     | モデル                                                                                    |
 | ------------------------ | ----------------------------------------------------------------------------------------- |
-| 標準の実装               | `opencode-go/gemini-4-argon`（割引は2026-11-30まで。以降は`opencode-go/deepseek-v4-pro`） |
+| 標準の実装               | `opencode-go/gemini-4-argon`（割引は2026-11-30まで。以降は`opencode-go/glm-5.3`） |
 | 機械的な小変更・一括置換 | `opencode-go/deepseek-v4.1-flash`                                                         |
 | `gate_failed`後の再挑戦  | `opencode-go/kimi-k2.7-code`                                                              |
 

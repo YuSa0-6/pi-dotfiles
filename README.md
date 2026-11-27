@@ -68,6 +68,15 @@ workerモードでは次のように動きます。
 
 レポートの`status`は`done`・`blocked`・`gate_failed`・`over_budget`・`aborted`のいずれかです。`cost.usd`はモデル一覧の単価による推定で、OpenCode Goなどの実請求額ではありません。
 
+## LSP診断（pi-lens）
+
+```bash
+pi install npm:pi-lens
+cp pi/pi-lens.config.example.json ~/.pi-lens/config.json   # 既存の設定があれば必要な項目だけ統合する
+```
+
+サンプル設定は、自動整形・自動修正と、pi-lensが追加するツールをすべて無効にします。残るのは、編集後の診断をモデルへ自動で返す機能と、読む前の編集を止めるガードです。ツールを有効にしたままだと、リクエストごとの入力が約3,500トークン増えます。無効にすると増加は約500トークンです（deepseek-v4.1-flashで計測）。
+
 ## BM25コード検索
 
 [extensions/bm25-code-search/README.md](extensions/bm25-code-search/README.md)を参照してください。対象RepoにDBとローカル計測ログを作成し、インデックスは自動更新されません。

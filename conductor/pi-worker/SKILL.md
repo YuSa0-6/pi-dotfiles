@@ -51,12 +51,12 @@ description: 仕様が固まった実装タスクを、Rexの別ペインで動�
 ```sh
 brief=$(mktemp); report=$(mktemp)
 # ブリーフを $brief に書く
-rex run --split=right --focus=false --wait --label pi-worker -c "$PWD" -- \
+rex run --interactive --split=right --focus=false --wait --label pi-worker -c "$PWD" -- \
   pi --worker --worker-report "$report" --worker-budget 1 \
   --model opencode-go/gemini-4-argon "$(cat "$brief")"
 ```
 
-ユーザーは右のペインで進行を見られる。piは終わると自分で終了し、`--wait`はpiの終了ステータスを返す（`done`なら0、それ以外は1）。
+`--interactive`は`~/.zshrc`を読ませるために必要（miseのPATHはそこで設定される）。ユーザーは右のペインで進行を見られる。piは終わると自分で終了し、`--wait`はpiの終了ステータスを返す（`done`なら0、それ以外は1）。
 
 ## 5. 結果を確かめる
 

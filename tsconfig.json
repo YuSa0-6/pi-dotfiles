@@ -11,5 +11,9 @@
 		"skipLibCheck": true,
 		"types": ["node"]
 	},
-	"include": ["extensions/bm25-code-search/src/**/*.ts", "extensions/bm25-code-search/test/**/*.ts"]
+	"include": [
+		"extensions/worker/**/*.ts",
+		"extensions/bm25-code-search/src/**/*.ts",
+		"extensions/bm25-code-search/test/**/*.ts"
+	]
 }

@@ -2,15 +2,14 @@
 *
 !/.gitignore
 !/README.md
+!/conductor/
+/conductor/*
+!/conductor/pi-worker/
+/conductor/pi-worker/*
+!/conductor/pi-worker/SKILL.md
 !/pi/
 /pi/*
-!/pi/AGENTS.example.md
 !/pi/pi-lens.config.example.json
-!/skills/
-/skills/*
-!/skills/issue-conductor/
-/skills/issue-conductor/*
-!/skills/issue-conductor/SKILL.md
 
 # Package manifest, development tooling, and reviewed extension source/tests.
 !/package.json
@@ -20,10 +19,9 @@
 !/tsconfig.json
 !/.bm25ignore
 !/extensions/
-!/extensions/session-control/
-!/extensions/session-control/control.ts
-!/extensions/session-control/LICENSE
-!/extensions/session-control/README.md
+!/extensions/worker/
+!/extensions/worker/*.ts
+!/extensions/worker/rules.md
 !/extensions/bm25-code-search/
 !/extensions/bm25-code-search/README.md
 !/extensions/bm25-code-search/bin/

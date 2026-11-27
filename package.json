@@ -1,7 +1,7 @@
 {
 	"name": "pi-dotfiles",
-	"version": "0.2.0",
-	"description": "Personal pi skills and a local BM25 code search extension for Herdr + Hunk development.",
+	"version": "0.3.0",
+	"description": "pi package for running cheap models as a conductor-driven worker: verification gate, cost cap, worker rules, and BM25 code search.",
 	"type": "module",
 	"private": true,
 	"keywords": [
@@ -29,18 +29,15 @@
 	},
 	"pi": {
 		"extensions": [
+			"./extensions/worker/index.ts",
 			"./extensions/bm25-code-search/src/extension.ts"
-		],
-		"skills": [
-			"./skills"
 		]
 	},
 	"files": [
+		"extensions/worker",
 		"extensions/bm25-code-search/bin",
 		"extensions/bm25-code-search/src",
 		"extensions/bm25-code-search/README.md",
-		"skills",
-		"pi/AGENTS.example.md",
 		"README.md"
 	],
 	"dependencies": {
@@ -60,7 +57,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.12",
-		"@earendil-works/pi-coding-agent": "0.85.1",
+		"@earendil-works/pi-coding-agent": "1.6.1",
 		"@types/node": "^24.0.0",
 		"typebox": "^1.3.7",
 		"typescript": "^5.8.3"

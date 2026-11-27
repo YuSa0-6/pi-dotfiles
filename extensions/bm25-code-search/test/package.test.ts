@@ -5,17 +5,19 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 import extension from "../src/extension.ts";
 
 const packageRoot = new URL("../../../", import.meta.url);
 
-test("pi package exposes the BM25 entry point and conductor Skill with runtime dependencies", async () => {
+test("pi package exposes the worker and BM25 entry points with runtime dependencies", async () => {
 	const manifest = JSON.parse(await readFile(new URL("package.json", packageRoot), "utf8"));
-	assert.deepEqual(manifest.pi.extensions, ["./extensions/bm25-code-search/src/extension.ts"]);
-	assert.deepEqual(manifest.pi.skills, ["./skills"]);
-	await access(new URL(manifest.pi.extensions[0], packageRoot));
-	await access(new URL("skills/issue-conductor/SKILL.md", packageRoot));
+	assert.deepEqual(manifest.pi.extensions, [
+		"./extensions/worker/index.ts",
+		"./extensions/bm25-code-search/src/extension.ts",
+	]);
+	for (const entry of manifest.pi.extensions) await access(new URL(entry, packageRoot));
+	await access(new URL("extensions/worker/rules.md", packageRoot));
 	await access(new URL(manifest.bin["bm25-code-search"], packageRoot));
 	assert.ok(manifest.dependencies.effect);
 	assert.equal(manifest.peerDependencies.typebox, "*");
@@ -58,7 +60,7 @@ test("registered search_code executes against the session cwd without a model ca
 		extension(api);
 		assert.ok(tool);
 		assert.equal(tool.name, "search_code");
-		const context = { cwd: root, hasUI: false } as ExtensionContext;
+		const context = { cwd: root, hasUI: false } as ExtensionToolContext;
 		for (const handler of handlers.get("session_start") ?? []) {
 			await handler({ type: "session_start", reason: "startup" }, context);
 		}
